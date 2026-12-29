@@ -1,0 +1,80 @@
+<Page x:Class="Moonlight.Pages.StreamPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="using:Moonlight.Controls" xmlns:i="using:Moonlight.Input" xmlns:p="using:Moonlight.Pages"
+    Background="Black">
+    <Grid>
+        <!-- Kept out of sight. It only exists so the phone's keyboard has somewhere to type. -->
+        <TextBox x:Name="Typing" Opacity="0" Width="1" Height="1" MinWidth="1" MinHeight="1" IsEnabled="False" IsTabStop="False" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" HorizontalAlignment="Left" VerticalAlignment="Top" />
+
+        <Grid x:Name="Stage" Background="Black">
+            <Grid x:Name="Picture" IsHitTestVisible="False"><MediaElement x:Name="Video" AreTransportControlsEnabled="False" /></Grid>
+            <TextBlock x:Name="Elsewhere" Style="{StaticResource Section}" Text="playing on the big screen" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0" Opacity="0.6" Visibility="Collapsed" />
+            <i:PointerSurface x:Name="Pointer" Visibility="Collapsed" />
+            <i:PadSurface x:Name="Pad" Visibility="Collapsed" />
+        </Grid>
+
+        <Border x:Name="StatsPanel" Background="#A0000000" Padding="8,5" Margin="0,0,0,34" HorizontalAlignment="Center" VerticalAlignment="Bottom" IsHitTestVisible="False" Visibility="Collapsed">
+            <TextBlock x:Name="Stats" FontFamily="Consolas" FontSize="11" Foreground="White" TextAlignment="Center" />
+        </Border>
+        <Border x:Name="Weak" Background="#C0A03000" Padding="10,4" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,34,0,0" IsHitTestVisible="False" Visibility="Collapsed">
+            <TextBlock Text="weak connection" Foreground="White" FontSize="13" />
+        </Border>
+
+        <!-- Keys the phone's keyboard doesn't have. Sits right above it. -->
+        <Border x:Name="KeyRow" Background="{StaticResource PanelBrush}" VerticalAlignment="Bottom" Visibility="Collapsed">
+            <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Keys" Orientation="Horizontal" Padding="4" />
+            </ScrollViewer>
+        </Border>
+
+        <!-- The three dots of a Windows Phone app bar -->
+        <Button x:Name="Dots" AutomationProperties.Name="menu" Click="OnDots" Background="#70000000" BorderThickness="0" Padding="16,0,16,6" MinHeight="26" HorizontalAlignment="Center" VerticalAlignment="Bottom" IsTabStop="False" Visibility="Collapsed">
+            <FontIcon Glyph="&#xE712;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="White" />
+        </Button>
+
+        <Grid x:Name="MenuShade" Background="#60000000" Tapped="OnShade" Visibility="Collapsed" />
+        <Border x:Name="Menu" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,2,0,0" VerticalAlignment="Bottom" Visibility="Collapsed">
+            <Border.RenderTransform><TranslateTransform x:Name="MenuAt" /></Border.RenderTransform>
+            <ScrollViewer HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden" VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Disabled" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Padding="6,2">
+                    <Button x:Name="PadButton" Tag="&#xE7FC;" Content="controller" Click="OnPad" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="TouchButton" Tag="&#xE815;" Content="touch" Click="OnTouch" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="TrackpadButton" Tag="&#xE962;" Content="trackpad" Click="OnTrackpad" Style="{StaticResource RoundButton}" />
+                    <Border Width="1" Background="#40FFFFFF" Margin="6,12" />
+                    <Button Tag="&#xE765;" Content="keyboard" Click="OnKeyboard" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="GyroButton" Tag="&#xE7AD;" Content="gyro" Click="OnGyro" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="LayoutButton" Tag="&#xE70F;" Content="layout" Click="OnLayout" Style="{StaticResource RoundButton}" />
+                    <Button Tag="&#xE8AB;" Content="monitor" Click="OnMonitor" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="ScreenButton" Tag="&#xE7F4;" Content="big screen" Click="OnScreen" Style="{StaticResource RoundButton}" />
+                    <Button x:Name="StatsButton" Tag="&#xE9D9;" Content="details" Click="OnStats" Style="{StaticResource RoundButton}" />
+                    <Border Width="1" Background="#40FFFFFF" Margin="6,12" />
+                    <Button Tag="&#xE8BB;" Content="disconnect" Click="OnDisconnect" Style="{StaticResource RoundButton}" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <p:PadEditor x:Name="Editor" Visibility="Collapsed" />
+
+        <Grid x:Name="Cover" Background="Black">
+            <Image x:Name="CoverArt" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.28" />
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#F0000000" Offset="0" /><GradientStop Color="#40000000" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <StackPanel x:Name="CoverSheet" VerticalAlignment="Center" Margin="24,0" MaxWidth="560" HorizontalAlignment="Left">
+                <TextBlock x:Name="CoverPc" Style="{StaticResource PageName}" />
+                <TextBlock x:Name="CoverName" Style="{StaticResource Huge}" Margin="-3,2,0,14" />
+                <ProgressBar x:Name="CoverBusy" IsIndeterminate="True" Foreground="{StaticResource AccentLightBrush}" Width="320" HorizontalAlignment="Left" Margin="0,0,0,12" />
+                <TextBlock x:Name="CoverStep" Style="{StaticResource Body}" />
+                <StackPanel x:Name="CoverButtons" Orientation="Horizontal" Margin="0,20,0,0" Visibility="Collapsed">
+                    <Button Content="reconnect" Click="OnReconnect" Background="{StaticResource AccentBrush}" Margin="0,0,8,0" />
+                    <Button Content="go back" Click="OnLeave" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" IgnorableNamespaces="uap mp">
+  <Identity Name="MoonlightW10M" Publisher="CN=MoonlightW10M" Version="1.1.0.0" />
+  <mp:PhoneIdentity PhoneProductId="6d0b0f4e-55c2-4a7e-9d0e-3b7a1c9f2e64" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties>
+    <DisplayName>Moonlight</DisplayName>
+    <PublisherDisplayName>Moonlight for Windows 10 Mobile</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.14393.0" MaxVersionTested="10.0.19041.0" />
+  </Dependencies>
+  <Resources><Resource Language="x-generate" /></Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Moonlight.App">
+      <uap:VisualElements DisplayName="Moonlight" Description="Play your PC's games and control its desktop from your phone" BackgroundColor="transparent" Square150x150Logo="Assets\Square150.png" Square44x44Logo="Assets\Square44.png">
+        <uap:DefaultTile ShortName="Moonlight" Square71x71Logo="Assets\Square71.png" Wide310x150Logo="Assets\Wide310.png" Square310x310Logo="Assets\Square310.png">
+          <uap:ShowNameOnTiles><uap:ShowOn Tile="square150x150Logo" /><uap:ShowOn Tile="wide310x150Logo" /><uap:ShowOn Tile="square310x310Logo" /></uap:ShowNameOnTiles>
+        </uap:DefaultTile>
+        <uap:SplashScreen Image="Assets\Splash.png" BackgroundColor="#000000" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClientServer" />
+    <Capability Name="privateNetworkClientServer" />
+  </Capabilities>
+</Package>

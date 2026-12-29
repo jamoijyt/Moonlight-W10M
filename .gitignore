@@ -1,0 +1,23 @@
+# Everything is ignored unless it's listed here, so keys, packages and other private files can't be uploaded by accident.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/THIRD-PARTY.md
+!/Moonlight.sln
+!/app/
+!/docs/
+!/native/
+!/test/
+!/third_party/
+!/tools/
+
+obj/
+bin/
+.vs/
+*.user
+*.pfx
+*.cer
+*.appx
+*.key

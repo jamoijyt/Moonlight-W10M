@@ -1,0 +1,32 @@
+<UserControl x:Class="Moonlight.Pages.PadEditor"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Sits in the middle, where layouts leave room, and fades while something is being dragged. -->
+    <Border x:Name="Panel" Width="264" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource AccentBrush}" BorderThickness="0,2,0,0" Padding="14,8,14,10" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <ComboBox x:Name="Names" HorizontalAlignment="Stretch" SelectionChanged="OnPick" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button Content="done" Click="OnDone" Background="{StaticResource AccentBrush}" Margin="0,0,6,0" />
+                    <Button Content="rename" x:Name="RenameButton" Click="OnRename" Margin="0,0,6,0" />
+                    <Button Content="delete" x:Name="DeleteButton" Click="OnDelete" />
+                </StackPanel>
+                <TextBlock x:Name="Hint" Style="{StaticResource Note}" Margin="0,8,0,0" />
+                <StackPanel x:Name="ControlPart" Visibility="Collapsed">
+                    <Slider x:Name="SizeSlider" Header="size" Minimum="0.5" Maximum="2.5" StepFrequency="0.05" IsThumbToolTipEnabled="False" ValueChanged="OnSize" Margin="0,6,0,-6" />
+                    <ToggleSwitch x:Name="ShowSwitch" Header="show this control" OnContent="on" OffContent="off" Toggled="OnShow" />
+                </StackPanel>
+                <StackPanel x:Name="LayoutPart">
+                    <Slider x:Name="OpacitySlider" Header="see-through" Minimum="0.1" Maximum="1" StepFrequency="0.05" IsThumbToolTipEnabled="False" IsDirectionReversed="True" ValueChanged="OnOpacity" Margin="0,6,0,-6" />
+                    <ComboBox x:Name="OpenChoice" Header="dragging between buttons" HorizontalAlignment="Stretch" SelectionChanged="OnOpen">
+                        <x:String>does nothing</x:String>
+                        <x:String>turns the camera</x:String>
+                        <x:String>moves the mouse</x:String>
+                    </ComboBox>
+                    <ToggleSwitch x:Name="FloatSwitch" Header="sticks centre under your thumb" OnContent="on" OffContent="off" Toggled="OnFloat" Margin="0,8,0,0" />
+                    <ToggleSwitch x:Name="AnalogSwitch" Header="slide triggers to squeeze them" OnContent="on" OffContent="off" Toggled="OnAnalog" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>
